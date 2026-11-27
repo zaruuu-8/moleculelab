@@ -125,7 +125,18 @@ export function ModelArena({ bundles }: { bundles: BundleSet }) {
                 : undefined
             }
           />
-          <Stat label="Spearman ρ" value={fmt(result.model.spearman, 3)} size="lg" hint="rank correlation" />
+          {/*
+            Labelled "Rank correlation", not "Spearman ρ": the label is
+            uppercased in CSS, and an uppercased ρ is Ρ — visually identical to
+            a Latin P, so the tile reads as "SPEARMAN P". The symbol lives in
+            the hint, where it is not transformed.
+          */}
+          <Stat
+            label="Rank correlation"
+            value={fmt(result.model.spearman, 3)}
+            size="lg"
+            hint="Spearman ρ"
+          />
           <Stat
             label="Bias"
             value={`${result.model.bias > 0 ? "+" : ""}${fmt(result.model.bias, 3)}`}
