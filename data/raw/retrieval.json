@@ -1,0 +1,56 @@
+{
+  "retrieved_utc": "2026-11-27T00:31:18Z",
+  "api_root": "https://www.ebi.ac.uk/chembl/api/data",
+  "chembl_release": "ChEMBL_37",
+  "chembl_release_date": "2026-05-01",
+  "api_status": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  },
+  "target": {
+    "target_chembl_id": "CHEMBL203",
+    "pref_name": "Epidermal growth factor receptor",
+    "target_type": "SINGLE PROTEIN",
+    "organism": "Homo sapiens",
+    "accessions": [
+      "P00533"
+    ],
+    "identity_checks": {
+      "target_type is SINGLE PROTEIN": true,
+      "organism is Homo sapiens": true,
+      "UniProt P00533 present": true
+    }
+  },
+  "activity_filters": {
+    "target_chembl_id": "CHEMBL203",
+    "standard_type": "IC50",
+    "standard_units": "nM",
+    "standard_relation": "=",
+    "assay_type": "B",
+    "standard_value__gt": "0",
+    "data_validity_comment__isnull": "true",
+    "target_organism": "Homo sapiens"
+  },
+  "snapshots": {
+    "assays": {
+      "path": "/Users/zaruuu/bio career/moleculelab/data/raw/assays_CHEMBL203.json",
+      "record_count": 5966,
+      "sha256": "3c6dc401ffd5456fc4b10ff16281b2b96e522e767d789fa3cbea548c8caaaf62",
+      "retrieved_utc": "2026-11-27T00:29:59Z"
+    },
+    "activities": {
+      "path": "/Users/zaruuu/bio career/moleculelab/data/raw/activities_CHEMBL203.json",
+      "record_count": 18123,
+      "sha256": "5ff9b88a06c3f8095bde281312fb5de8ea332705fa4c7ddb1442eb21db757a52",
+      "retrieved_utc": "2026-11-27T00:31:18Z"
+    }
+  },
+  "http_requests_made": 27,
+  "license_note": "ChEMBL data is released under CC BY-SA 3.0. Raw snapshots are not redistributed in this repository; run this script to regenerate them."
+}

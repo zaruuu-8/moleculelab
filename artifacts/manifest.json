@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-11-27T12:29:42Z",
+  "latest_run_id": "20261127T122115Z-2c2594b3",
+  "curation_run_id": "20261127T122049Z-2c2594b3",
+  "runs": [
+    "20261127T122115Z-2c2594b3"
+  ],
+  "bundles": {
+    "manifest.json": {
+      "path": "app/public/data/manifest.json",
+      "bytes": 4060,
+      "sha256": "1df5b3984509b4dd43db0b50a37731341b3dcc175a0e47103e6ed79fec88bb10"
+    },
+    "pipeline.json": {
+      "path": "app/public/data/pipeline.json",
+      "bytes": 6785,
+      "sha256": "23914bebd6ca3c4b65910c2a88bd3c85ec8a9b49c9ba963e23eab398c5211b11"
+    },
+    "dataset.json": {
+      "path": "app/public/data/dataset.json",
+      "bytes": 961604,
+      "sha256": "2f95c8a75b3a9762d78cbda39d8f0ed86cdb9a4cb10b25af557ddfdc7c7987d9"
+    },
+    "models.json": {
+      "path": "app/public/data/models.json",
+      "bytes": 13804,
+      "sha256": "b06933f485777b31a3af4edbd86887c1bdd6954c95af2d583b840ceaeea677b1"
+    },
+    "predictions.json": {
+      "path": "app/public/data/predictions.json",
+      "bytes": 407416,
+      "sha256": "6695b0d16e58ca5faae1a18c3a14d4b7adc9fac4f0e969144d3eba748c09e698"
+    },
+    "examples.json": {
+      "path": "app/public/data/examples.json",
+      "bytes": 171572,
+      "sha256": "854566413a964ee8210a11ab570e63c78efcdee9867b03810a1d52384ba75e79"
+    }
+  },
+  "artifacts": {
+    "predictions.csv": {
+      "path": "artifacts/20261127T122115Z-2c2594b3/predictions.csv",
+      "sha256": "396ed64090b6b4af447d9843d285964a9e174feaa3ac5bdbf67635a72e7ab8f9"
+    },
+    "metrics.json": {
+      "path": "artifacts/20261127T122115Z-2c2594b3/metrics.json",
+      "sha256": "809116873cbcaf51ad384c0604fabce1685b3e2b357aec6a971b539006062ad8"
+    },
+    "model.pkl": {
+      "path": "artifacts/20261127T122115Z-2c2594b3/model.pkl",
+      "sha256": "79fe519bf1a9060855a52fa392902975a7453f89a43392c7febd49969a85560e"
+    },
+    "run_manifest.json": {
+      "path": "artifacts/20261127T122115Z-2c2594b3/run_manifest.json",
+      "sha256": "54289c580bee8c5198d5a3600bbe7dc23486f3648174ff269ed451fdce505250"
+    }
+  }
+}

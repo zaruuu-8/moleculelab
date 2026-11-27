@@ -1,0 +1,1111 @@
+{
+  "run_id": "20261127T122115Z-2c2594b3",
+  "created_utc": "2026-11-27T12:21:15Z",
+  "schema_version": "1.0.0",
+  "config": {
+    "schema_version": "1.0.0",
+    "target_chembl_id": "CHEMBL203",
+    "target_uniprot": "P00533",
+    "activity_filters": {
+      "target_chembl_id": "CHEMBL203",
+      "standard_type": "IC50",
+      "standard_units": "nM",
+      "standard_relation": "=",
+      "assay_type": "B",
+      "standard_value__gt": "0",
+      "data_validity_comment__isnull": "true",
+      "target_organism": "Homo sapiens"
+    },
+    "required_confidence_score": 9,
+    "required_bao_format": "BAO_0000357",
+    "morgan_radius": 2,
+    "morgan_nbits": 2048,
+    "morgan_use_chirality": true,
+    "discordance_log_threshold": 1.5,
+    "split_fractions": {
+      "train": 0.7,
+      "valid": 0.15,
+      "test": 0.15
+    },
+    "split_seed": 20260127,
+    "model_seed": 20260127,
+    "cv_folds": 5,
+    "conformal_alpha": 0.1
+  },
+  "tool_versions": {
+    "python": "3.12.16",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "rdkit": "2025.03.6",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "git_commit": null,
+  "git_dirty": true,
+  "inputs": {
+    "curation_run_id": "20261127T122049Z-2c2594b3",
+    "split_manifest_sha256": "f455ae2c891eac542242faba0e6e3c22c3de2bfc9cc384d0b416db2bdacacb89",
+    "compounds_sha256": "701a2221875934958f71b9f09c6eaaba7e2360d3c09607330547a9faf4cf0786",
+    "n_compounds": 4831
+  },
+  "stages": {
+    "featurisation": {
+      "completed_utc": "2026-11-27T12:21:16Z",
+      "feature_spec": {
+        "type": "Morgan / ECFP-like circular fingerprint",
+        "implementation": "rdkit.Chem.rdFingerprintGenerator.GetMorganGenerator",
+        "radius": 2,
+        "n_bits": 2048,
+        "include_chirality": true,
+        "folded": true,
+        "dtype": "uint8 (binary)",
+        "note": "Bits are hashed substructure environments, folded into a fixed vector. A set bit indicates presence of some circular environment, but the mapping is many-to-one: an individual bit is not a chemical group and carries no mechanistic meaning on its own."
+      },
+      "matrix_shape": [
+        4831,
+        2048
+      ],
+      "mean_bits_set": 66.22,
+      "split_label_distribution": {
+        "train": {
+          "n": 3381,
+          "pic50_mean": 7.2234,
+          "pic50_sd": 1.2507,
+          "pic50_min": 4.0,
+          "pic50_max": 10.7959
+        },
+        "valid": {
+          "n": 725,
+          "pic50_mean": 7.142,
+          "pic50_sd": 1.2474,
+          "pic50_min": 4.2218,
+          "pic50_max": 10.6505
+        },
+        "test": {
+          "n": 725,
+          "pic50_mean": 7.0538,
+          "pic50_sd": 1.2642,
+          "pic50_min": 4.1871,
+          "pic50_max": 11.0
+        }
+      }
+    },
+    "split_chemical_distance": {
+      "completed_utc": "2026-11-27T12:21:18Z",
+      "profiles": {
+        "valid": {
+          "n": 725,
+          "mean_max_tanimoto": 0.7374,
+          "median_max_tanimoto": 0.7708,
+          "p10_max_tanimoto": 0.5714,
+          "p90_max_tanimoto": 0.8743,
+          "fraction_above_0.85": 0.1545,
+          "fraction_below_0.40": 0.0469
+        },
+        "test": {
+          "n": 725,
+          "mean_max_tanimoto": 0.6895,
+          "median_max_tanimoto": 0.7162,
+          "p10_max_tanimoto": 0.4815,
+          "p90_max_tanimoto": 0.8571,
+          "fraction_above_0.85": 0.1186,
+          "fraction_below_0.40": 0.0552
+        }
+      }
+    },
+    "model_selection": {
+      "completed_utc": "2026-11-27T12:29:26Z",
+      "selection_metric": "grouped-CV mean MAE (log10 units)",
+      "n_folds": 5,
+      "n_configurations": 17,
+      "selected_model": "random_forest",
+      "selected_params": {
+        "max_features": 0.1,
+        "min_samples_leaf": 1,
+        "n_estimators": 500
+      },
+      "best_per_model": {
+        "dummy_median": {
+          "model": "dummy_median",
+          "params": {},
+          "mean_mae": 1.0312,
+          "std_mae": 0.0515,
+          "mean_rmse": 1.2568,
+          "mean_r2": -0.0157,
+          "fold_mae": [
+            0.9975,
+            1.1125,
+            1.0489,
+            1.0129,
+            0.9841
+          ],
+          "n_folds": 5
+        },
+        "ridge": {
+          "model": "ridge",
+          "params": {
+            "alpha": 100.0
+          },
+          "mean_mae": 0.894,
+          "std_mae": 0.0864,
+          "mean_rmse": 1.2463,
+          "mean_r2": -0.0093,
+          "fold_mae": [
+            1.0095,
+            0.8821,
+            0.9475,
+            0.8393,
+            0.7914
+          ],
+          "n_folds": 5
+        },
+        "knn": {
+          "model": "knn",
+          "params": {
+            "n_neighbors": 3,
+            "weights": "distance"
+          },
+          "mean_mae": 0.6075,
+          "std_mae": 0.0415,
+          "mean_rmse": 0.8737,
+          "mean_r2": 0.5055,
+          "fold_mae": [
+            0.6471,
+            0.5466,
+            0.6355,
+            0.6242,
+            0.5839
+          ],
+          "n_folds": 5
+        },
+        "random_forest": {
+          "model": "random_forest",
+          "params": {
+            "max_features": 0.1,
+            "min_samples_leaf": 1,
+            "n_estimators": 500
+          },
+          "mean_mae": 0.5968,
+          "std_mae": 0.0556,
+          "mean_rmse": 0.8063,
+          "mean_r2": 0.576,
+          "fold_mae": [
+            0.6572,
+            0.539,
+            0.6489,
+            0.5933,
+            0.5454
+          ],
+          "n_folds": 5
+        },
+        "hist_gbdt": {
+          "model": "hist_gbdt",
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 63
+          },
+          "mean_mae": 0.6049,
+          "std_mae": 0.0679,
+          "mean_rmse": 0.8289,
+          "mean_r2": 0.5506,
+          "fold_mae": [
+            0.6719,
+            0.5241,
+            0.6753,
+            0.5975,
+            0.5556
+          ],
+          "n_folds": 5
+        }
+      },
+      "all_results": [
+        {
+          "model": "dummy_median",
+          "params": {},
+          "mean_mae": 1.0312,
+          "std_mae": 0.0515,
+          "mean_rmse": 1.2568,
+          "mean_r2": -0.0157,
+          "fold_mae": [
+            0.9975,
+            1.1125,
+            1.0489,
+            1.0129,
+            0.9841
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 0.1
+          },
+          "mean_mae": 4.0274,
+          "std_mae": 0.2813,
+          "mean_rmse": 6.7524,
+          "mean_r2": -28.976,
+          "fold_mae": [
+            4.1219,
+            3.6205,
+            4.3913,
+            4.0662,
+            3.9369
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1.0
+          },
+          "mean_mae": 2.1538,
+          "std_mae": 0.1723,
+          "mean_rmse": 3.405,
+          "mean_r2": -6.5342,
+          "fold_mae": [
+            2.4436,
+            1.9939,
+            2.1272,
+            2.1419,
+            2.0623
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 10.0
+          },
+          "mean_mae": 1.3068,
+          "std_mae": 0.0952,
+          "mean_rmse": 1.9375,
+          "mean_r2": -1.4313,
+          "fold_mae": [
+            1.4574,
+            1.3005,
+            1.3246,
+            1.2215,
+            1.2299
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 100.0
+          },
+          "mean_mae": 0.894,
+          "std_mae": 0.0864,
+          "mean_rmse": 1.2463,
+          "mean_r2": -0.0093,
+          "fold_mae": [
+            1.0095,
+            0.8821,
+            0.9475,
+            0.8393,
+            0.7914
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "knn",
+          "params": {
+            "n_neighbors": 1,
+            "weights": "distance"
+          },
+          "mean_mae": 0.6681,
+          "std_mae": 0.0288,
+          "mean_rmse": 0.9871,
+          "mean_r2": 0.3711,
+          "fold_mae": [
+            0.6811,
+            0.6449,
+            0.6999,
+            0.6834,
+            0.6312
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "knn",
+          "params": {
+            "n_neighbors": 3,
+            "weights": "distance"
+          },
+          "mean_mae": 0.6075,
+          "std_mae": 0.0415,
+          "mean_rmse": 0.8737,
+          "mean_r2": 0.5055,
+          "fold_mae": [
+            0.6471,
+            0.5466,
+            0.6355,
+            0.6242,
+            0.5839
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "knn",
+          "params": {
+            "n_neighbors": 5,
+            "weights": "distance"
+          },
+          "mean_mae": 0.6127,
+          "std_mae": 0.0573,
+          "mean_rmse": 0.8657,
+          "mean_r2": 0.5114,
+          "fold_mae": [
+            0.6836,
+            0.5255,
+            0.6349,
+            0.6102,
+            0.6092
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "knn",
+          "params": {
+            "n_neighbors": 10,
+            "weights": "distance"
+          },
+          "mean_mae": 0.6349,
+          "std_mae": 0.0627,
+          "mean_rmse": 0.8832,
+          "mean_r2": 0.4913,
+          "fold_mae": [
+            0.7298,
+            0.5596,
+            0.6451,
+            0.6041,
+            0.6357
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "random_forest",
+          "params": {
+            "max_features": "sqrt",
+            "min_samples_leaf": 1,
+            "n_estimators": 500
+          },
+          "mean_mae": 0.6081,
+          "std_mae": 0.0482,
+          "mean_rmse": 0.8152,
+          "mean_r2": 0.5681,
+          "fold_mae": [
+            0.6647,
+            0.5724,
+            0.6525,
+            0.5941,
+            0.5566
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "random_forest",
+          "params": {
+            "max_features": "sqrt",
+            "min_samples_leaf": 2,
+            "n_estimators": 500
+          },
+          "mean_mae": 0.6401,
+          "std_mae": 0.0443,
+          "mean_rmse": 0.8444,
+          "mean_r2": 0.5381,
+          "fold_mae": [
+            0.6992,
+            0.6235,
+            0.6714,
+            0.6174,
+            0.5892
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "random_forest",
+          "params": {
+            "max_features": 0.1,
+            "min_samples_leaf": 1,
+            "n_estimators": 500
+          },
+          "mean_mae": 0.5968,
+          "std_mae": 0.0556,
+          "mean_rmse": 0.8063,
+          "mean_r2": 0.576,
+          "fold_mae": [
+            0.6572,
+            0.539,
+            0.6489,
+            0.5933,
+            0.5454
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "random_forest",
+          "params": {
+            "max_features": 0.1,
+            "min_samples_leaf": 2,
+            "n_estimators": 500
+          },
+          "mean_mae": 0.6105,
+          "std_mae": 0.0507,
+          "mean_rmse": 0.8167,
+          "mean_r2": 0.5659,
+          "fold_mae": [
+            0.6674,
+            0.5616,
+            0.6599,
+            0.5986,
+            0.5648
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "hist_gbdt",
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 31
+          },
+          "mean_mae": 0.616,
+          "std_mae": 0.0588,
+          "mean_rmse": 0.8363,
+          "mean_r2": 0.5436,
+          "fold_mae": [
+            0.6764,
+            0.5488,
+            0.6765,
+            0.6061,
+            0.5724
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "hist_gbdt",
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 63
+          },
+          "mean_mae": 0.6049,
+          "std_mae": 0.0679,
+          "mean_rmse": 0.8289,
+          "mean_r2": 0.5506,
+          "fold_mae": [
+            0.6719,
+            0.5241,
+            0.6753,
+            0.5975,
+            0.5556
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "hist_gbdt",
+          "params": {
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 31
+          },
+          "mean_mae": 0.6205,
+          "std_mae": 0.0676,
+          "mean_rmse": 0.8447,
+          "mean_r2": 0.533,
+          "fold_mae": [
+            0.6865,
+            0.5382,
+            0.693,
+            0.6054,
+            0.5794
+          ],
+          "n_folds": 5
+        },
+        {
+          "model": "hist_gbdt",
+          "params": {
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 63
+          },
+          "mean_mae": 0.6073,
+          "std_mae": 0.0753,
+          "mean_rmse": 0.8324,
+          "mean_r2": 0.5456,
+          "fold_mae": [
+            0.683,
+            0.5188,
+            0.6829,
+            0.6025,
+            0.5493
+          ],
+          "n_folds": 5
+        }
+      ],
+      "note": "Selection used scaffold-grouped CV on the training split only. The test split was not touched during selection."
+    },
+    "evaluation": {
+      "completed_utc": "2026-11-27T12:29:36Z",
+      "results": {
+        "train": {
+          "model": {
+            "n": 3381,
+            "mae": 0.1741,
+            "rmse": 0.2455,
+            "r2": 0.9614,
+            "spearman": 0.9849,
+            "spearman_p": 0.0,
+            "pearson": 0.9841,
+            "bias": 0.0118,
+            "median_abs_error": 0.1178
+          },
+          "dummy_median": {
+            "n": 3381,
+            "mae": 1.0294,
+            "rmse": 1.2561,
+            "r2": -0.009,
+            "spearman": null,
+            "spearman_p": null,
+            "pearson": null,
+            "bias": 0.1186,
+            "median_abs_error": 0.959
+          },
+          "vs_baseline": {
+            "baseline_mae": 1.0294,
+            "model_mae": 0.1741,
+            "mae_reduction_log_units": 0.8553,
+            "mae_relative_reduction": 0.8309,
+            "beats_baseline": true,
+            "interpretation": "The model's typical error is 0.174 log units versus 1.029 for always predicting the training median \u2014 a reduction of 0.855 log units (a factor of 1.5x typical error in IC50 terms)."
+          },
+          "residuals": {
+            "mean": 0.0118,
+            "std": 0.2453,
+            "skew": -0.1418,
+            "percentiles": {
+              "1": -0.6483,
+              "5": -0.3758,
+              "25": -0.106,
+              "50": 0.002,
+              "75": 0.1338,
+              "95": 0.4046,
+              "99": 0.6856
+            },
+            "fraction_within_0.5_log": 0.9465,
+            "fraction_within_1.0_log": 0.9959,
+            "histogram": {
+              "counts": [
+                3,
+                3,
+                1,
+                2,
+                2,
+                3,
+                14,
+                27,
+                48,
+                76,
+                136,
+                298,
+                605,
+                846,
+                562,
+                325,
+                194,
+                123,
+                50,
+                27,
+                18,
+                8,
+                4,
+                6
+              ],
+              "bin_edges": [
+                -1.4101,
+                -1.3057,
+                -1.2012,
+                -1.0968,
+                -0.9924,
+                -0.8879,
+                -0.7835,
+                -0.6791,
+                -0.5746,
+                -0.4702,
+                -0.3658,
+                -0.2613,
+                -0.1569,
+                -0.0525,
+                0.052,
+                0.1564,
+                0.2608,
+                0.3653,
+                0.4697,
+                0.5741,
+                0.6786,
+                0.783,
+                0.8874,
+                0.9919,
+                1.0963
+              ]
+            }
+          }
+        },
+        "valid": {
+          "model": {
+            "n": 725,
+            "mae": 0.5595,
+            "rmse": 0.7641,
+            "r2": 0.6243,
+            "spearman": 0.8045,
+            "spearman_p": 9.441211405226138e-166,
+            "pearson": 0.7932,
+            "bias": 0.0377,
+            "median_abs_error": 0.3981
+          },
+          "dummy_median": {
+            "n": 725,
+            "mae": 1.0635,
+            "rmse": 1.2625,
+            "r2": -0.0257,
+            "spearman": null,
+            "spearman_p": null,
+            "pearson": null,
+            "bias": 0.2,
+            "median_abs_error": 1.0322
+          },
+          "vs_baseline": {
+            "baseline_mae": 1.0635,
+            "model_mae": 0.5595,
+            "mae_reduction_log_units": 0.504,
+            "mae_relative_reduction": 0.4739,
+            "beats_baseline": true,
+            "interpretation": "The model's typical error is 0.559 log units versus 1.063 for always predicting the training median \u2014 a reduction of 0.504 log units (a factor of 3.6x typical error in IC50 terms)."
+          },
+          "residuals": {
+            "mean": 0.0377,
+            "std": 0.7637,
+            "skew": -0.1994,
+            "percentiles": {
+              "1": -2.0753,
+              "5": -1.2174,
+              "25": -0.3396,
+              "50": -0.0034,
+              "75": 0.4686,
+              "95": 1.3803,
+              "99": 1.921
+            },
+            "fraction_within_0.5_log": 0.5752,
+            "fraction_within_1.0_log": 0.8303,
+            "histogram": {
+              "counts": [
+                2,
+                1,
+                0,
+                0,
+                3,
+                4,
+                10,
+                11,
+                14,
+                31,
+                39,
+                58,
+                119,
+                128,
+                97,
+                74,
+                38,
+                42,
+                16,
+                17,
+                12,
+                7,
+                0,
+                2
+              ],
+              "bin_edges": [
+                -3.3157,
+                -3.0691,
+                -2.8226,
+                -2.5761,
+                -2.3295,
+                -2.083,
+                -1.8365,
+                -1.59,
+                -1.3434,
+                -1.0969,
+                -0.8504,
+                -0.6038,
+                -0.3573,
+                -0.1108,
+                0.1358,
+                0.3823,
+                0.6288,
+                0.8753,
+                1.1219,
+                1.3684,
+                1.6149,
+                1.8615,
+                2.108,
+                2.3545,
+                2.6011
+              ]
+            }
+          },
+          "errors_by_novelty": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.4,
+              "label": "very novel",
+              "n": 34,
+              "mae": 0.9575,
+              "rmse": 1.1948,
+              "bias": 0.2357,
+              "mean_measured_pic50": 6.0884
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.55,
+              "label": "novel",
+              "n": 27,
+              "mae": 1.0487,
+              "rmse": 1.1918,
+              "bias": -0.0489,
+              "mean_measured_pic50": 6.6236
+            },
+            {
+              "bin_low": 0.55,
+              "bin_high": 0.7,
+              "label": "related",
+              "n": 152,
+              "mae": 0.7403,
+              "rmse": 0.9447,
+              "bias": 0.0278,
+              "mean_measured_pic50": 6.8219
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.85,
+              "label": "close analogue",
+              "n": 400,
+              "mae": 0.4726,
+              "rmse": 0.6513,
+              "bias": 0.0438,
+              "mean_measured_pic50": 7.3265
+            },
+            {
+              "bin_low": 0.85,
+              "bin_high": 1.0,
+              "label": "near-duplicate",
+              "n": 112,
+              "mae": 0.3857,
+              "rmse": 0.5263,
+              "bias": -0.0095,
+              "mean_measured_pic50": 7.3626
+            }
+          ],
+          "bootstrap": {
+            "available": true,
+            "method": "nonparametric bootstrap over scaffold groups",
+            "n_groups": 275,
+            "n_resamples": 2000,
+            "confidence_level": 0.95,
+            "mae": {
+              "low": 0.4794,
+              "high": 0.6549
+            },
+            "rmse": {
+              "low": 0.6738,
+              "high": 0.8686
+            },
+            "r2": {
+              "low": 0.5036,
+              "high": 0.699
+            },
+            "note": "Scaffold groups are resampled, not individual compounds, because errors within an analogue series are correlated. Intervals are wide when the number of independent groups is small."
+          }
+        },
+        "test": {
+          "model": {
+            "n": 725,
+            "mae": 0.6033,
+            "rmse": 0.7822,
+            "r2": 0.6166,
+            "spearman": 0.7821,
+            "spearman_p": 1.2176184072757141e-150,
+            "pearson": 0.7898,
+            "bias": 0.0598,
+            "median_abs_error": 0.4594
+          },
+          "dummy_median": {
+            "n": 725,
+            "mae": 1.0887,
+            "rmse": 1.2958,
+            "r2": -0.0521,
+            "spearman": null,
+            "spearman_p": null,
+            "pearson": null,
+            "bias": 0.2882,
+            "median_abs_error": 1.0824
+          },
+          "vs_baseline": {
+            "baseline_mae": 1.0887,
+            "model_mae": 0.6033,
+            "mae_reduction_log_units": 0.4854,
+            "mae_relative_reduction": 0.4459,
+            "beats_baseline": true,
+            "interpretation": "The model's typical error is 0.603 log units versus 1.089 for always predicting the training median \u2014 a reduction of 0.485 log units (a factor of 4.0x typical error in IC50 terms)."
+          },
+          "residuals": {
+            "mean": 0.0598,
+            "std": 0.7805,
+            "skew": 0.1506,
+            "percentiles": {
+              "1": -1.669,
+              "5": -1.2726,
+              "25": -0.4046,
+              "50": 0.0118,
+              "75": 0.5415,
+              "95": 1.4466,
+              "99": 1.9745
+            },
+            "fraction_within_0.5_log": 0.5393,
+            "fraction_within_1.0_log": 0.8097,
+            "histogram": {
+              "counts": [
+                1,
+                0,
+                1,
+                3,
+                4,
+                12,
+                25,
+                21,
+                24,
+                47,
+                109,
+                93,
+                89,
+                74,
+                60,
+                48,
+                43,
+                22,
+                20,
+                9,
+                12,
+                5,
+                2,
+                1
+              ],
+              "bin_edges": [
+                -2.7566,
+                -2.5313,
+                -2.3061,
+                -2.0808,
+                -1.8555,
+                -1.6302,
+                -1.4049,
+                -1.1796,
+                -0.9543,
+                -0.729,
+                -0.5037,
+                -0.2784,
+                -0.0531,
+                0.1721,
+                0.3974,
+                0.6227,
+                0.848,
+                1.0733,
+                1.2986,
+                1.5239,
+                1.7492,
+                1.9745,
+                2.1998,
+                2.425,
+                2.6503
+              ]
+            }
+          },
+          "errors_by_novelty": [
+            {
+              "bin_low": 0.0,
+              "bin_high": 0.4,
+              "label": "very novel",
+              "n": 40,
+              "mae": 1.053,
+              "rmse": 1.2451,
+              "bias": 0.4789,
+              "mean_measured_pic50": 5.9253
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.55,
+              "label": "novel",
+              "n": 87,
+              "mae": 0.8278,
+              "rmse": 0.9975,
+              "bias": 0.3337,
+              "mean_measured_pic50": 6.4022
+            },
+            {
+              "bin_low": 0.55,
+              "bin_high": 0.7,
+              "label": "related",
+              "n": 215,
+              "mae": 0.6603,
+              "rmse": 0.8045,
+              "bias": 0.0809,
+              "mean_measured_pic50": 6.8237
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.85,
+              "label": "close analogue",
+              "n": 297,
+              "mae": 0.492,
+              "rmse": 0.656,
+              "bias": -0.0915,
+              "mean_measured_pic50": 7.5079
+            },
+            {
+              "bin_low": 0.85,
+              "bin_high": 1.0,
+              "label": "near-duplicate",
+              "n": 86,
+              "mae": 0.4082,
+              "rmse": 0.5713,
+              "bias": 0.0577,
+              "mean_measured_pic50": 7.2448
+            }
+          ],
+          "bootstrap": {
+            "available": true,
+            "method": "nonparametric bootstrap over scaffold groups",
+            "n_groups": 275,
+            "n_resamples": 2000,
+            "confidence_level": 0.95,
+            "mae": {
+              "low": 0.5349,
+              "high": 0.6832
+            },
+            "rmse": {
+              "low": 0.7036,
+              "high": 0.8704
+            },
+            "r2": {
+              "low": 0.5293,
+              "high": 0.6869
+            },
+            "note": "Scaffold groups are resampled, not individual compounds, because errors within an analogue series are correlated. Intervals are wide when the number of independent groups is small."
+          }
+        }
+      },
+      "conformal": {
+        "alpha": 0.1,
+        "half_width": 1.3281,
+        "n_calibration": 725,
+        "nominal_coverage": 0.9,
+        "empirical_coverage_overall": 0.8979,
+        "coverage_by_bin": [
+          {
+            "label": "very novel",
+            "bin_low": 0.0,
+            "bin_high": 0.4,
+            "n": 40,
+            "empirical_coverage": 0.725,
+            "mean_interval_width": 2.6562,
+            "meets_nominal": false
+          },
+          {
+            "label": "novel",
+            "bin_low": 0.4,
+            "bin_high": 0.55,
+            "n": 87,
+            "empirical_coverage": 0.8276,
+            "mean_interval_width": 2.6562,
+            "meets_nominal": false
+          },
+          {
+            "label": "related",
+            "bin_low": 0.55,
+            "bin_high": 0.7,
+            "n": 215,
+            "empirical_coverage": 0.8791,
+            "mean_interval_width": 2.6562,
+            "meets_nominal": true
+          },
+          {
+            "label": "close analogue",
+            "bin_low": 0.7,
+            "bin_high": 0.85,
+            "n": 297,
+            "empirical_coverage": 0.9394,
+            "mean_interval_width": 2.6562,
+            "meets_nominal": true
+          },
+          {
+            "label": "near-duplicate",
+            "bin_low": 0.85,
+            "bin_high": 1.0,
+            "n": 86,
+            "empirical_coverage": 0.9535,
+            "mean_interval_width": 2.6562,
+            "meets_nominal": true
+          }
+        ],
+        "assumption": "Marginal coverage holds only if calibration and query molecules are exchangeable. Scaffold shift violates this, so coverage degrades for novel chemistry \u2014 see coverage_by_bin."
+      },
+      "leakage_contrast": {
+        "random_split_test": {
+          "n": 724,
+          "mae": 0.4856,
+          "rmse": 0.6781,
+          "r2": 0.7136,
+          "spearman": 0.8529,
+          "spearman_p": 5.021820954434514e-206,
+          "pearson": 0.8468,
+          "bias": 0.0388,
+          "median_abs_error": 0.3433
+        },
+        "scaffold_split_test": {
+          "n": 725,
+          "mae": 0.6033,
+          "rmse": 0.7822,
+          "r2": 0.6166,
+          "spearman": 0.7821,
+          "spearman_p": 1.2176184072757141e-150,
+          "pearson": 0.7898,
+          "bias": 0.0598,
+          "median_abs_error": 0.4594
+        },
+        "r2_optimism": 0.097,
+        "mae_optimism_log_units": 0.1177,
+        "interpretation": "The random split reports better performance for the same model family and features. The gap is not model quality: it is the benefit of having near-identical analogues of each test compound in the training set. Only the scaffold-split number estimates performance on genuinely new chemistry."
+      }
+    }
+  },
+  "outputs": {
+    "predictions.csv": {
+      "path": "/Users/zaruuu/bio career/moleculelab/artifacts/20261127T122115Z-2c2594b3/predictions.csv",
+      "sha256": "396ed64090b6b4af447d9843d285964a9e174feaa3ac5bdbf67635a72e7ab8f9",
+      "bytes": 800777
+    },
+    "metrics.json": {
+      "path": "/Users/zaruuu/bio career/moleculelab/artifacts/20261127T122115Z-2c2594b3/metrics.json",
+      "sha256": "809116873cbcaf51ad384c0604fabce1685b3e2b357aec6a971b539006062ad8",
+      "bytes": 14045
+    },
+    "model.pkl": {
+      "path": "/Users/zaruuu/bio career/moleculelab/artifacts/20261127T122115Z-2c2594b3/model.pkl",
+      "sha256": "79fe519bf1a9060855a52fa392902975a7453f89a43392c7febd49969a85560e",
+      "bytes": 143416015
+    }
+  },
+  "notes": []
+}

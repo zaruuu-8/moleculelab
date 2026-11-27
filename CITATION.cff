@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+title: "MoleculeLab: a scaffold-aware QSAR workbench for human EGFR"
+message: "If you refer to this project, please cite it as below, and cite ChEMBL separately for the underlying data."
+type: software
+abstract: >-
+  A reproducible, retrospective molecular machine-learning workbench for predicting
+  biochemical IC50 at human EGFR (CHEMBL203 / UniProt P00533) from Morgan fingerprints,
+  using Bemis-Murcko scaffold-grouped validation and an empirically measured applicability
+  domain. An independent educational portfolio project; not a clinical, safety or
+  molecular-design tool.
+keywords:
+  - QSAR
+  - cheminformatics
+  - EGFR
+  - ChEMBL
+  - RDKit
+  - applicability domain
+  - scaffold split
+  - reproducible research
+license: MIT
+repository-code: "https://github.com/OWNER/moleculelab"
+version: 1.0.0
+date-released: "2026-11-27"
+references:
+  - type: article
+    title: >-
+      The ChEMBL Database in 2023: a drug discovery platform spanning multiple
+      bioactivity data types and time periods
+    authors:
+      - family-names: Zdrazil
+        given-names: Barbara
+    journal: Nucleic Acids Research
+    year: 2024
+    volume: "52"
+    issue: D1
+    start: D1180
+    end: D1192
+    doi: 10.1093/nar/gkad1004
+  - type: software
+    title: RDKit: Open-source cheminformatics
+    url: "https://www.rdkit.org"
+  - type: article
+    title: "Scikit-learn: Machine Learning in Python"
+    authors:
+      - family-names: Pedregosa
+        given-names: Fabian
+    journal: Journal of Machine Learning Research
+    year: 2011
+    volume: "12"
+    start: 2825
+    end: 2830

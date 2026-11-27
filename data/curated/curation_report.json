@@ -1,0 +1,371 @@
+{
+  "run_id": "20261127T122049Z-2c2594b3",
+  "created_utc": "2026-11-27T12:20:49Z",
+  "schema_version": "1.0.0",
+  "config": {
+    "schema_version": "1.0.0",
+    "target_chembl_id": "CHEMBL203",
+    "target_uniprot": "P00533",
+    "activity_filters": {
+      "target_chembl_id": "CHEMBL203",
+      "standard_type": "IC50",
+      "standard_units": "nM",
+      "standard_relation": "=",
+      "assay_type": "B",
+      "standard_value__gt": "0",
+      "data_validity_comment__isnull": "true",
+      "target_organism": "Homo sapiens"
+    },
+    "required_confidence_score": 9,
+    "required_bao_format": "BAO_0000357",
+    "morgan_radius": 2,
+    "morgan_nbits": 2048,
+    "morgan_use_chirality": true,
+    "discordance_log_threshold": 1.5,
+    "split_fractions": {
+      "train": 0.7,
+      "valid": 0.15,
+      "test": 0.15
+    },
+    "split_seed": 20260127,
+    "model_seed": 20260127,
+    "cv_folds": 5,
+    "conformal_alpha": 0.1
+  },
+  "tool_versions": {
+    "python": "3.12.16",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "rdkit": "2025.03.6",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "git_commit": null,
+  "git_dirty": true,
+  "inputs": {
+    "chembl_release": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "retrieved_utc": "2026-11-27T00:31:18Z",
+    "assay_snapshot": {
+      "path": "/Users/zaruuu/bio career/moleculelab/data/raw/assays_CHEMBL203.json",
+      "record_count": 5966,
+      "sha256": "3c6dc401ffd5456fc4b10ff16281b2b96e522e767d789fa3cbea548c8caaaf62",
+      "retrieved_utc": "2026-11-27T00:29:59Z"
+    },
+    "activity_snapshot": {
+      "path": "/Users/zaruuu/bio career/moleculelab/data/raw/activities_CHEMBL203.json",
+      "record_count": 18123,
+      "sha256": "5ff9b88a06c3f8095bde281312fb5de8ea332705fa4c7ddb1442eb21db757a52",
+      "retrieved_utc": "2026-11-27T00:31:18Z"
+    },
+    "target": {
+      "target_chembl_id": "CHEMBL203",
+      "pref_name": "Epidermal growth factor receptor",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens",
+      "accessions": [
+        "P00533"
+      ],
+      "identity_checks": {
+        "target_type is SINGLE PROTEIN": true,
+        "organism is Homo sapiens": true,
+        "UniProt P00533 present": true
+      }
+    }
+  },
+  "stages": {
+    "assay_eligibility": {
+      "completed_utc": "2026-11-27T12:20:50Z",
+      "assays_total": 5966,
+      "assays_eligible": 1478,
+      "rejection_counts": {
+        "non-biochemical assay format": 2762,
+        "not a direct target assignment": 729,
+        "mutant protein variant": 967,
+        "not a binding assay": 30
+      }
+    },
+    "curation": {
+      "completed_utc": "2026-11-27T12:21:08Z",
+      "exclusion_funnel": [
+        {
+          "step": 1,
+          "label": "ChEMBL activity snapshot",
+          "kept": 18123,
+          "dropped": 0,
+          "reason": "records returned by the server-side activity filters",
+          "detail": {}
+        },
+        {
+          "step": 2,
+          "label": "Eligible assay join",
+          "kept": 6430,
+          "dropped": 11693,
+          "reason": "assay must be confidence_score=9 (direct), relationship D, assay_type B and bao_format BAO_0000357 (single protein / biochemical)",
+          "detail": {
+            "homologous (not direct) target assignment": 4459,
+            "cell-based or unspecified assay format": 5631,
+            "mutant protein variant": 1603
+          }
+        },
+        {
+          "step": 3,
+          "label": "Wild-type only",
+          "kept": 6430,
+          "dropped": 0,
+          "reason": "activity records annotated with a mutation (e.g. T790M, L858R) are a different biological endpoint",
+          "detail": {}
+        },
+        {
+          "step": 4,
+          "label": "Exact measurements only",
+          "kept": 6430,
+          "dropped": 0,
+          "reason": "censored values (>, <, >=) bound the result but do not measure it; coercing them biases labels",
+          "detail": {}
+        },
+        {
+          "step": 5,
+          "label": "Valid positive nM value",
+          "kept": 6430,
+          "dropped": 0,
+          "reason": "value must be a finite positive number reported in nM",
+          "detail": {}
+        },
+        {
+          "step": 6,
+          "label": "pIC50 within physical range",
+          "kept": 6430,
+          "dropped": 0,
+          "reason": "pIC50 must lie in [0.0, 12.0]",
+          "detail": {}
+        },
+        {
+          "step": 7,
+          "label": "RDKit standardization",
+          "kept": 6421,
+          "dropped": 9,
+          "reason": "parse, clean, strip salts, neutralise, whitelist elements; stereochemistry retained",
+          "detail": {
+            "empty or non-string SMILES": 9
+          }
+        },
+        {
+          "step": 8,
+          "label": "Replicate aggregation (median per structure)",
+          "kept": 4875,
+          "dropped": 0,
+          "reason": "6421 measurements grouped by standardized canonical SMILES into 4875 distinct structures (records != compounds)",
+          "detail": {}
+        },
+        {
+          "step": 9,
+          "label": "Discordance filter",
+          "kept": 4831,
+          "dropped": 44,
+          "reason": "compounds whose replicate pIC50 range exceeds 1.5 log units are not measuring one quantity; excluded from the primary set, retained for sensitivity analysis",
+          "detail": {}
+        }
+      ],
+      "pchembl_crosscheck": {
+        "records_compared": 6430,
+        "max_abs_difference": 0.0055,
+        "tolerance": 0.011,
+        "within_tolerance": true
+      },
+      "measurements_curated": 6421,
+      "aggregation": {
+        "distinct_structures": 4875,
+        "compounds_kept": 4831,
+        "compounds_discordant": 44,
+        "compounds_with_replicates": 947,
+        "median_replicate_count": 1,
+        "median_replicate_range_log_units": 0.0,
+        "discordance_threshold_log_units": 1.5,
+        "total_measurements": 6421
+      }
+    },
+    "scaffolds": {
+      "completed_utc": "2026-11-27T12:21:08Z",
+      "n_distinct_scaffolds": 1840,
+      "n_acyclic": 0,
+      "largest_scaffold_groups": [
+        {
+          "scaffold": "c1ccc(Nc2ncnc3ccccc23)cc1",
+          "n": 287
+        },
+        {
+          "scaffold": "C1=C(C(Nc2ccc3ncccc3c2)c2cccnc2)NNN1C1CC1",
+          "n": 115
+        },
+        {
+          "scaffold": "c1ccc(Nc2ccnc(Nc3ccccc3)n2)cc1",
+          "n": 95
+        },
+        {
+          "scaffold": "c1ccc(CNc2ncnc3[nH]c(-c4ccccc4)cc23)cc1",
+          "n": 67
+        },
+        {
+          "scaffold": "c1ccc(CNc2ncnc3sc(-c4ccccc4)cc23)cc1",
+          "n": 47
+        }
+      ]
+    },
+    "splits": {
+      "completed_utc": "2026-11-27T12:21:08Z",
+      "scaffold_split": {
+        "strategy": "bemis_murcko_scaffold_group_greedy_largest_first",
+        "seed": 20260127,
+        "fractions": {
+          "train": 0.7,
+          "valid": 0.15,
+          "test": 0.15
+        },
+        "counts": {
+          "train": 3381,
+          "valid": 725,
+          "test": 725
+        },
+        "scaffold_counts": {
+          "train": 1290,
+          "valid": 275,
+          "test": 275
+        },
+        "acyclic_count": 0,
+        "n_groups": 1840,
+        "largest_groups": [
+          [
+            "c1ccc(Nc2ncnc3ccccc23)cc1",
+            287
+          ],
+          [
+            "C1=C(C(Nc2ccc3ncccc3c2)c2cccnc2)NNN1C1CC1",
+            115
+          ],
+          [
+            "c1ccc(Nc2ccnc(Nc3ccccc3)n2)cc1",
+            95
+          ],
+          [
+            "c1ccc(CNc2ncnc3[nH]c(-c4ccccc4)cc23)cc1",
+            67
+          ],
+          [
+            "c1ccc(CNc2ncnc3sc(-c4ccccc4)cc23)cc1",
+            47
+          ],
+          [
+            "C1=C(C(Nc2ccc3ncccc3c2)c2cccc3cnccc23)NNN1C1CC1",
+            40
+          ],
+          [
+            "c1ccc(Nc2ncnc3ccc4c(c23)OCCO4)cc1",
+            39
+          ],
+          [
+            "C1=C(C(Nc2ccc3ncccc3c2)c2cccnc2)NNN1",
+            38
+          ],
+          [
+            "C1=C(C(Nc2ccc3ncccc3c2)c2cccc3ncccc23)NNN1C1CC1",
+            36
+          ],
+          [
+            "c1ccc(COc2ccc(Nc3ncnc4ccc(-c5ccco5)cc34)cc2)cc1",
+            35
+          ],
+          [
+            "c1ccc(Nc2ccnc(Nc3ccc(N4CCNCC4)cc3)n2)cc1",
+            32
+          ],
+          [
+            "O=c1[nH]ccc2c(C(Nc3ccc4ncccc4c3)C3=CN(C4CC4)NN3)cccc12",
+            31
+          ],
+          [
+            "C1=C(C(Nc2ccc3nccc(Nc4ccccc4)c3c2)c2cccnc2)NNN1",
+            31
+          ],
+          [
+            "c1ccc(Nc2ncnc3ccncc23)cc1",
+            27
+          ],
+          [
+            "c1ccc(Nc2ncnc3c2NCc2ccccc2O3)cc1",
+            26
+          ]
+        ],
+        "notes": [
+          "Whole scaffold groups are assigned, so realised fractions are approximate.",
+          "0 acyclic compounds share the single group '__ACYCLIC__' and therefore never straddle splits.",
+          "Realised counts, not target fractions, are what the evaluation reports."
+        ]
+      },
+      "random_split_for_contrast": {
+        "strategy": "random_compound_level",
+        "seed": 20260127,
+        "fractions": {
+          "train": 0.7,
+          "valid": 0.15,
+          "test": 0.15
+        },
+        "counts": {
+          "train": 3382,
+          "valid": 725,
+          "test": 724
+        },
+        "scaffold_counts": {
+          "train": 1464,
+          "valid": 466,
+          "test": 450
+        },
+        "acyclic_count": 0,
+        "n_groups": 0,
+        "largest_groups": [],
+        "notes": [
+          "SECONDARY COMPARISON ONLY \u2014 scaffolds deliberately span splits here.",
+          "Any performance advantage over the scaffold split is a measure of leakage, not of model quality."
+        ]
+      },
+      "leakage_audit": {
+        "compound_overlap": 0,
+        "scaffold_overlap_by_pair": {
+          "test|train": 0,
+          "test|valid": 0,
+          "train|valid": 0
+        },
+        "splits_checked": [
+          "test",
+          "train",
+          "valid"
+        ]
+      }
+    }
+  },
+  "outputs": {
+    "records.csv": {
+      "path": "/Users/zaruuu/bio career/moleculelab/data/curated/records.csv",
+      "sha256": "df70b6a01319f50070516eab11e891571e812136c29d7ae31334a19c6ec1677f",
+      "bytes": 2883735
+    },
+    "compounds.csv": {
+      "path": "/Users/zaruuu/bio career/moleculelab/data/curated/compounds.csv",
+      "sha256": "701a2221875934958f71b9f09c6eaaba7e2360d3c09607330547a9faf4cf0786",
+      "bytes": 1678222
+    },
+    "exclusion_funnel.json": {
+      "path": "/Users/zaruuu/bio career/moleculelab/data/curated/exclusion_funnel.json",
+      "sha256": "9986739811c6ef032bca2279cec6619213b61ad4e412a1d3089105557fcc7aaf",
+      "bytes": 2231
+    },
+    "split_manifest.json": {
+      "path": "/Users/zaruuu/bio career/moleculelab/data/curated/split_manifest.json",
+      "sha256": "f455ae2c891eac542242faba0e6e3c22c3de2bfc9cc384d0b416db2bdacacb89",
+      "bytes": 1963530
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Scientific core (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Run the test suite
+        # No network and no trained artifact in CI: the API tests skip
+        # themselves cleanly, and everything else runs on fixtures.
+        run: uv run pytest tests/ -v --tb=short
+
+      - name: Check the scientific modules import cleanly
+        run: |
+          uv run python -c "
+          import sys; sys.path.insert(0, 'src')
+          import moleculelab
+          from moleculelab import config, curate, features, splits, models, evaluate, applicability
+          print('moleculelab', moleculelab.__version__, 'imports OK')
+          print('target:', config.TARGET_CHEMBL_ID, '/', config.TARGET_UNIPROT)
+          "
+
+      - name: Verify the pIC50 reference conversions
+        run: |
+          uv run python -c "
+          import sys; sys.path.insert(0, 'src')
+          from moleculelab.curate import ic50_nm_to_pic50
+          assert abs(ic50_nm_to_pic50(1.0) - 9.0) < 1e-12, '1 nM must be pIC50 9'
+          assert abs(ic50_nm_to_pic50(1000.0) - 6.0) < 1e-12, '1000 nM must be pIC50 6'
+          print('pIC50 reference conversions OK')
+          "
+
+  frontend:
+    name: Dashboard build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Type-check
+        working-directory: app
+        run: npx tsc -b --noEmit
+
+      - name: Production build
+        working-directory: app
+        run: npm run build
+
+      - name: Check the bundles are strict, browser-parseable JSON
+        # A bare NaN token parses in Python but breaks JSON.parse, so it must
+        # fail here rather than in someone's browser.
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          failed = False
+          for path in sorted(pathlib.Path("app/public/data").glob("*.json")):
+              try:
+                  json.load(
+                      path.open(),
+                      parse_constant=lambda c: (_ for _ in ()).throw(
+                          ValueError(f"non-finite token {c!r}")
+                      ),
+                  )
+                  print(f"OK   {path}")
+              except Exception as exc:
+                  print(f"FAIL {path}: {exc}")
+                  failed = True
+          sys.exit(1 if failed else 0)
+          PY

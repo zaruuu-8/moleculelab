@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/*
+  MoleculeLab design tokens.
+
+  Palette: deep midnight canvas, cyan/teal for active scientific state, pale
+  slate for text, restrained amber reserved exclusively for limitations and
+  caveats. Amber is never decorative — if it is on screen, it is a warning.
+
+  Molecular depictions are always rendered on white, because chemists read
+  structures as black-on-white and a dark-inverted structure is measurably
+  harder to parse.
+*/
+
+@theme {
+  --color-canvas: #070b14;
+  --color-surface: #0c1322;
+  --color-surface-2: #121b2e;
+  --color-surface-3: #18233b;
+  --color-border: #22304d;
+  --color-border-bright: #30425f;
+
+  --color-ink: #e8eef8;
+  --color-ink-muted: #94a6c4;
+  --color-ink-dim: #64789b;
+
+  --color-accent: #2dd4bf;
+  --color-accent-bright: #5eead4;
+  --color-accent-dim: #0f766e;
+  --color-cyan: #38bdf8;
+
+  --color-warn: #f0b429;
+  --color-warn-dim: #78501a;
+  --color-danger: #f87171;
+  --color-good: #4ade80;
+
+  --font-sans: "Inter var", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Subtle instrument-panel grid. Decorative but static and very low contrast,
+   so it never competes with data. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 212, 191, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ---- Focus: always visible, never removed ---- */
+:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---- Reduced motion is respected globally ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Molecular depictions ---- */
+.mol-svg {
+  background: #ffffff;
+  border-radius: 6px;
+  display: block;
+}
+.mol-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Scrollbars ---- */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border-bright);
+  border-radius: 5px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-dim);
+}
+
+/* ---- Utilities ---- */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-accent);
+  color: #04121a;
+  padding: 0.6rem 1rem;
+  font-weight: 650;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Horizontal scroll affordance for wide charts on narrow screens. */
+.chart-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+/*
+  Grid items default to `min-width: auto`, meaning a column refuses to shrink
+  below the intrinsic width of its widest descendant. A panel holding a wide
+  table or chart therefore stretches its own grid track and pushes the whole
+  document into horizontal scroll on a phone — the `.chart-scroll` wrapper
+  never gets the chance to scroll, because its parent simply grew instead.
+
+  `:where()` carries zero specificity, so any explicit utility (`min-w-max` on
+  the horizontally scrolling nav, for example) still overrides this.
+*/
+:where(.grid) > * {
+  min-width: 0;
+}

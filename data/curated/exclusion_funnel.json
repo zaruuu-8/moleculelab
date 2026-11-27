@@ -1,0 +1,80 @@
+[
+  {
+    "step": 1,
+    "label": "ChEMBL activity snapshot",
+    "kept": 18123,
+    "dropped": 0,
+    "reason": "records returned by the server-side activity filters",
+    "detail": {}
+  },
+  {
+    "step": 2,
+    "label": "Eligible assay join",
+    "kept": 6430,
+    "dropped": 11693,
+    "reason": "assay must be confidence_score=9 (direct), relationship D, assay_type B and bao_format BAO_0000357 (single protein / biochemical)",
+    "detail": {
+      "homologous (not direct) target assignment": 4459,
+      "cell-based or unspecified assay format": 5631,
+      "mutant protein variant": 1603
+    }
+  },
+  {
+    "step": 3,
+    "label": "Wild-type only",
+    "kept": 6430,
+    "dropped": 0,
+    "reason": "activity records annotated with a mutation (e.g. T790M, L858R) are a different biological endpoint",
+    "detail": {}
+  },
+  {
+    "step": 4,
+    "label": "Exact measurements only",
+    "kept": 6430,
+    "dropped": 0,
+    "reason": "censored values (>, <, >=) bound the result but do not measure it; coercing them biases labels",
+    "detail": {}
+  },
+  {
+    "step": 5,
+    "label": "Valid positive nM value",
+    "kept": 6430,
+    "dropped": 0,
+    "reason": "value must be a finite positive number reported in nM",
+    "detail": {}
+  },
+  {
+    "step": 6,
+    "label": "pIC50 within physical range",
+    "kept": 6430,
+    "dropped": 0,
+    "reason": "pIC50 must lie in [0.0, 12.0]",
+    "detail": {}
+  },
+  {
+    "step": 7,
+    "label": "RDKit standardization",
+    "kept": 6421,
+    "dropped": 9,
+    "reason": "parse, clean, strip salts, neutralise, whitelist elements; stereochemistry retained",
+    "detail": {
+      "empty or non-string SMILES": 9
+    }
+  },
+  {
+    "step": 8,
+    "label": "Replicate aggregation (median per structure)",
+    "kept": 4875,
+    "dropped": 0,
+    "reason": "6421 measurements grouped by standardized canonical SMILES into 4875 distinct structures (records != compounds)",
+    "detail": {}
+  },
+  {
+    "step": 9,
+    "label": "Discordance filter",
+    "kept": 4831,
+    "dropped": 44,
+    "reason": "compounds whose replicate pIC50 range exceeds 1.5 log units are not measuring one quantity; excluded from the primary set, retained for sensitivity analysis",
+    "detail": {}
+  }
+]

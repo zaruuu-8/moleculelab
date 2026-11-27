@@ -1,0 +1,315 @@
+{
+  "run_id": "20261127T122115Z-2c2594b3",
+  "all_passed": true,
+  "source_record_audit": {
+    "performed": true,
+    "n_audited": 10,
+    "all_passed": true,
+    "failures": [],
+    "rows": [
+      {
+        "molecule_chembl_ids": "CHEMBL5846813",
+        "activity_ids": [
+          26839069,
+          27887012
+        ],
+        "n_source_records_refetched": 2,
+        "source_ic50_nm": [
+          1.6,
+          1.6
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 8.7959,
+        "stored_pic50": 8.7959,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "c1ccc(C(Nc2ccc3ncncc3c2)c2cn(C3CC3)nn2)cc1",
+        "split": "train"
+      },
+      {
+        "molecule_chembl_ids": "CHEMBL5860263",
+        "activity_ids": [
+          27653009,
+          28711043
+        ],
+        "n_source_records_refetched": 2,
+        "source_ic50_nm": [
+          5500.0,
+          1050.0
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 5.6192,
+        "stored_pic50": 5.6192,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "c1ccc(Nc2ccnc(Nc3ccc4c(c3)NCCO4)n2)cc1",
+        "split": "test"
+      },
+      {
+        "molecule_chembl_ids": "CHEMBL5836257",
+        "activity_ids": [
+          28883564
+        ],
+        "n_source_records_refetched": 1,
+        "source_ic50_nm": [
+          4030.0
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 5.3947,
+        "stored_pic50": 5.3947,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "c1ccc(Oc2ncc(-c3cncc(NC4CNC4)n3)cn2)cc1",
+        "split": "valid"
+      },
+      {
+        "molecule_chembl_ids": "CHEMBL5864713",
+        "activity_ids": [
+          27737930,
+          27916727
+        ],
+        "n_source_records_refetched": 2,
+        "source_ic50_nm": [
+          55.0,
+          55.0
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 7.2596,
+        "stored_pic50": 7.2596,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "O=C(NCc1ccc(-c2nn(C3C=CCCC3)c3ncncc23)cc1)c1ccccc1",
+        "split": "train"
+      },
+      {
+        "molecule_chembl_ids": "CHEMBL606964",
+        "activity_ids": [
+          1704010
+        ],
+        "n_source_records_refetched": 1,
+        "source_ic50_nm": [
+          545.0
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 6.2636,
+        "stored_pic50": 6.2636,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "O=C1N(c2ccccc2)Cc2cnc(Nc3ccccc3)nc2N1C1CCCC1",
+        "split": "train"
+      },
+      {
+        "molecule_chembl_ids": "CHEMBL5288276",
+        "activity_ids": [
+          25098075
+        ],
+        "n_source_records_refetched": 1,
+        "source_ic50_nm": [
+          0.86
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 9.0655,
+        "stored_pic50": 9.0655,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "c1ccc2c(-c3ccnc(Nc4ccc(N5CCCCC5)cc4)n3)c[nH]c2c1",
+        "split": "train"
+      },
+      {
+        "molecule_chembl_ids": "CHEMBL5612514",
+        "activity_ids": [
+          26110318
+        ],
+        "n_source_records_refetched": 1,
+        "source_ic50_nm": [
+          286.9
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 6.5423,
+        "stored_pic50": 6.5423,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "c1ccc(C2CC(Nc3ncncn3)=NN2c2ccccc2)cc1",
+        "split": "train"
+      },
+      {
+        "molecule_chembl_ids": "CHEMBL6053138",
+        "activity_ids": [
+          28403942
+        ],
+        "n_source_records_refetched": 1,
+        "source_ic50_nm": [
+          8.0
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 8.0969,
+        "stored_pic50": 8.0969,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "C1=C(C(Nc2ccc3nccc(Nc4ccccc4)c3c2)c2cccnc2)NNN1C1CCNCC1",
+        "split": "train"
+      },
+      {
+        "molecule_chembl_ids": "CHEMBL5965776",
+        "activity_ids": [
+          28404134
+        ],
+        "n_source_records_refetched": 1,
+        "source_ic50_nm": [
+          4.0
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 8.3979,
+        "stored_pic50": 8.3979,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "C1=C(C(Nc2ccc3nccc(Nc4ccccc4)c3c2)c2cscn2)NNN1C1COC1",
+        "split": "train"
+      },
+      {
+        "molecule_chembl_ids": "CHEMBL5991947",
+        "activity_ids": [
+          28404581
+        ],
+        "n_source_records_refetched": 1,
+        "source_ic50_nm": [
+          3.0
+        ],
+        "source_relations": [
+          "="
+        ],
+        "recomputed_median_pic50": 8.5229,
+        "stored_pic50": 8.5229,
+        "label_matches": true,
+        "structure_matches": true,
+        "all_relations_exact": true,
+        "stored_scaffold": "C1=C(C(Nc2ccc3ncccc3c2)c2cccc3nc[nH]c23)NNN1C1CC1",
+        "split": "test"
+      }
+    ],
+    "note": "Each audited compound's source activity records were re-fetched live from the ChEMBL API, the label re-derived independently, and the structure re-standardized. A mismatch would indicate a join or unit error."
+  },
+  "metric_recomputation": {
+    "all_matched": true,
+    "mismatches": [],
+    "comparisons": [
+      {
+        "split": "test",
+        "n_recomputed": 725,
+        "n_reported": 725,
+        "mae_recomputed": 0.6033,
+        "mae_reported": 0.6033,
+        "rmse_recomputed": 0.7822,
+        "rmse_reported": 0.7822,
+        "r2_recomputed": 0.6166,
+        "r2_reported": 0.6166,
+        "baseline_mae_recomputed": 1.0887,
+        "baseline_mae_reported": 1.0887
+      },
+      {
+        "split": "train",
+        "n_recomputed": 3381,
+        "n_reported": 3381,
+        "mae_recomputed": 0.1741,
+        "mae_reported": 0.1741,
+        "rmse_recomputed": 0.2455,
+        "rmse_reported": 0.2455,
+        "r2_recomputed": 0.9614,
+        "r2_reported": 0.9614,
+        "baseline_mae_recomputed": 1.0294,
+        "baseline_mae_reported": 1.0294
+      },
+      {
+        "split": "valid",
+        "n_recomputed": 725,
+        "n_reported": 725,
+        "mae_recomputed": 0.5595,
+        "mae_reported": 0.5595,
+        "rmse_recomputed": 0.7641,
+        "rmse_reported": 0.7641,
+        "r2_recomputed": 0.6243,
+        "r2_reported": 0.6243,
+        "baseline_mae_recomputed": 1.0635,
+        "baseline_mae_reported": 1.0635
+      }
+    ],
+    "method": "recomputed from predictions.csv with plain numpy arithmetic"
+  },
+  "split_integrity": {
+    "passed": true,
+    "compound_overlap_by_pair": {
+      "test|train": 0,
+      "test|valid": 0,
+      "train|valid": 0
+    },
+    "scaffold_overlap_by_pair": {
+      "test|train": 0,
+      "test|valid": 0,
+      "train|valid": 0
+    },
+    "inchikey_overlap_by_pair": {
+      "test|train": 0,
+      "test|valid": 0,
+      "train|valid": 0
+    },
+    "split_sizes": {
+      "train": 3381,
+      "valid": 725,
+      "test": 725
+    },
+    "scaffold_counts": {
+      "train": 1290,
+      "valid": 275,
+      "test": 275
+    }
+  },
+  "selection_hygiene": {
+    "passed": true,
+    "issues": [],
+    "selected_model": "random_forest",
+    "selected_params": {
+      "max_features": 0.1,
+      "min_samples_leaf": 1,
+      "n_estimators": 500
+    },
+    "selection_metric": "grouped-CV mean MAE (log10 units)",
+    "n_configurations_tried": 17,
+    "n_cv_folds": 5,
+    "n_training_compounds": 3381,
+    "note": "Selection scored configurations with scaffold-grouped CV inside the training split. The test split appears only in the evaluation stage."
+  },
+  "run_consistency": {
+    "passed": true,
+    "issues": [],
+    "training_run_id": "20261127T122115Z-2c2594b3",
+    "curation_run_id": "20261127T122049Z-2c2594b3",
+    "artifact_dir": "20261127T122115Z-2c2594b3"
+  }
+}
